@@ -458,7 +458,12 @@ def main(argv):
         print(list_rules())
         return 0
     for opt in opts:
-        if opt.startswith("--fail-above="):
+        if opt in ("--help", "-h"):
+            print("usage: agent_skill_scanner.py <skill-dir> "
+                  "[--json=report.json] [--fail-above=N] "
+                  "[--min-severity=SEV] [--list-rules]")
+            return 0
+        elif opt.startswith("--fail-above="):
             try:
                 fail_above = int(opt.split("=", 1)[1])
             except ValueError:
