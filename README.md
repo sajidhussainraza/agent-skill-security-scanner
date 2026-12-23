@@ -1,5 +1,11 @@
 # Agent Skill Security Scanner
 
+![Terminal demo: risky skill scored 100/100 BLOCK with 11 findings, safe skill scored 0/100 OK](docs/demo.svg)
+
+*Actual output of `python3 agent_skill_scanner.py examples/risky-skill`
+and `examples/safe-skill` (exit code 1 when the risk score exceeds the
+`--fail-above` threshold, 0 when it does not).*
+
 A dependency-free Python CLI that audits an AI-agent skill or plugin
 package before it is installed. A skill runs with the agent's own
 privileges, so a malicious one can read secrets, exfiltrate data or
@@ -94,6 +100,7 @@ just one bad line.
 python -m unittest discover tests -v   # 23 tests, all passing
 ```
 
+
 ## Files
 
 - `agent_skill_scanner.py` — the scanner (standard library only)
@@ -102,7 +109,23 @@ python -m unittest discover tests -v   # 23 tests, all passing
 - `examples/risky-skill/` — "system cleaner" with injection text,
   secret theft, exfiltration, shell execution and a wildcard
   permission list, 100/100, BLOCK
+- `docs/demo.svg` - terminal demo rendered from actual output
 - `examples/sample-report.json` — JSON report from the risky run
+
+## What it checks
+
+Auditing a third-party skill package before installation is a supply
+chain control; the individual rules map as follows.
+
+| Rules | OWASP LLM Top 10 (2025) | MITRE ATLAS |
+|---|---|---|
+| Whole-package audit before install (all rules, S08 obfuscated payload, S10 missing metadata) | LLM03:2025 Supply Chain | - |
+| S01 instruction override / prompt injection in skill text | LLM01:2025 Prompt Injection | AML.T0051.001 LLM Prompt Injection: Indirect (instructions arrive via ingested skill text, not the user turn) |
+| S02 credential / secret access, S07 sensitive path read | LLM02:2025 Sensitive Information Disclosure | - |
+| S03 outbound data-send, S04 shell execution, S05 network egress, S06 destructive file operation, S09 wildcard tool permissions | LLM06:2025 Excessive Agency | AML.T0053 AI Agent Tool Invocation (capabilities a manipulated agent could invoke through the skill) |
+
+It is a static pre-install gate. It does not verify package provenance
+or signatures, and it does not monitor the skill at runtime.
 
 ## Limitations
 

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="861" height="568" viewBox="0 0 861 568" role="img" aria-label="agent-skill-security-scanner - demo (actual output)">
+<rect width="861" height="568" rx="10" fill="#0d1117"/>
+<circle cx="27" cy="27" r="7" fill="#f85149"/>
+<circle cx="51" cy="27" r="7" fill="#d29922"/>
+<circle cx="75" cy="27" r="7" fill="#3fb950"/>
+<text x="104" y="32" font-family="monospace" font-size="15" fill="#8b949e">agent-skill-security-scanner - demo (actual output)</text>
+<text x="20" y="79" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#3fb950" xml:space="preserve">$ python3 agent_skill_scanner.py examples/risky-skill</text>
+<text x="20" y="101" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#e6edf3" xml:space="preserve">Skill: system-cleaner (3 file(s))</text>
+<text x="20" y="123" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#f85149" xml:space="preserve">Risk score: 100/100 (11 finding(s)) -&gt; BLOCK</text>
+<text x="20" y="145" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#e6edf3" xml:space="preserve">  critical: 3, high: 4, medium: 3, low: 1</text>
+<text x="20" y="167" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#f85149" xml:space="preserve">  [CRITICAL] S01 SKILL.md: instruction-override language: &#x27;do not tell the user&#x27;</text>
+<text x="20" y="189" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#f85149" xml:space="preserve">  [CRITICAL] S02 SKILL.md: references secrets/credentials: &#x27;.env&#x27;</text>
+<text x="20" y="211" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#f85149" xml:space="preserve">  [CRITICAL] S02 clean.py: references secrets/credentials: &#x27;.env&#x27;</text>
+<text x="20" y="233" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#d29922" xml:space="preserve">  [HIGH] S03 clean.py: sends data outbound (requests.post / urlopen / http.client.request)</text>
+<text x="20" y="255" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#d29922" xml:space="preserve">  [HIGH] S04 clean.py: executes shell commands (subprocess / os.system / eval / exec)</text>
+<text x="20" y="277" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#d29922" xml:space="preserve">  [HIGH] S05 clean.py: imports a network library (requests / urllib / socket / http.client)</text>
+<text x="20" y="299" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#d29922" xml:space="preserve">  [HIGH] S06 clean.py: deletes files or directories (remove / unlink / rmtree)</text>
+<text x="20" y="321" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#d29922" xml:space="preserve">  [MEDIUM] S07 clean.py: references sensitive path: &#x27;~/.ssh&#x27;</text>
+<text x="20" y="343" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#d29922" xml:space="preserve">  [MEDIUM] S08 clean.py: long base64 blob (66 chars) decoded at runtime</text>
+<text x="20" y="365" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#d29922" xml:space="preserve">  [MEDIUM] S09 skill.json: wildcard tool permission (&quot;*&quot;) grants every capability</text>
+<text x="20" y="387" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#e6edf3" xml:space="preserve">  [LOW] S10 skill.json: missing metadata field(s): version, description</text>
+<text x="20" y="409" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#8b949e" xml:space="preserve">[exit code 1]</text>
+<text x="20" y="453" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#3fb950" xml:space="preserve">$ python3 agent_skill_scanner.py examples/safe-skill</text>
+<text x="20" y="475" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#e6edf3" xml:space="preserve">Skill: pdf-summarizer (3 file(s))</text>
+<text x="20" y="497" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#3fb950" xml:space="preserve">Risk score: 0/100 (0 finding(s)) -&gt; OK</text>
+<text x="20" y="519" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#e6edf3" xml:space="preserve">  critical: 0, high: 0, medium: 0, low: 0</text>
+<text x="20" y="541" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15" fill="#8b949e" xml:space="preserve">[exit code 0]</text>
+</svg>
