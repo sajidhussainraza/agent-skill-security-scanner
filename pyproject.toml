@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-skill-security-scanner"
+version = "1.0.0"
+description = "Audit an AI-agent skill or plugin package for security risks before it is installed."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Sajid Hussain Raza" }]
+dependencies = []
+
+[project.scripts]
+agent-skill-security-scanner = "agent_skill_scanner:main"
+
+[project.urls]
+Homepage = "https://github.com/sajidhussainraza/agent-skill-security-scanner"
+
+[tool.setuptools]
+py-modules = ["agent_skill_scanner"]

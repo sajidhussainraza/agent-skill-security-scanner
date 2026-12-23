@@ -1,5 +1,7 @@
 # Agent Skill Security Scanner
 
+> Safe use: scan only systems you own or have permission to test.
+
 ![Terminal demo: risky skill scored 100/100 BLOCK with 11 findings, safe skill scored 0/100 OK](docs/demo.svg)
 
 *Actual output of `python3 agent_skill_scanner.py examples/risky-skill`
@@ -159,3 +161,6 @@ the agent installs — the last unguarded surface in the chain.
 - Tests are run before a release is tagged.
 - Responsible use only: run this tool only against systems you own or have explicit written permission to test.
 
+## License
+
+MIT. See [LICENSE](LICENSE).

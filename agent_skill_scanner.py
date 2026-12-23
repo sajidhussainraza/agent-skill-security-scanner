@@ -437,7 +437,9 @@ def list_rules():
     return "\n".join(lines)
 
 
-def main(argv):
+def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
     args = []
     opts = []
     i = 0
